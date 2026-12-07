@@ -67,7 +67,7 @@ dev = [
 dev_extra = [
     "black==26.10.1",
     "isort==9.0.2",
-    "coverage==7.17.4",
+    "coverage==7.18.0",
 ]
 docs = [
   "sphinx",
@@ -82,7 +82,7 @@ docs = [
 ]
 docsauto = ["sphinx-autobuild"]
 lint = [
-    "pylint==4.1.4",
+    "pylint==4.1.5",
 ]
 tests = [
     "pytest>=7.2.0",
