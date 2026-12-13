@@ -142,6 +142,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The [Go SDK](https://github.com/noderings/noderings-go) is the official Go client for the NodeRings API.
 
+## Links
+
+- Website: [noderings.com](https://noderings.com)
+- Docs: [docs.noderings.com](https://docs.noderings.com)
+- Guide: [noderings.com/blog/saltstack-vps](https://noderings.com/blog/saltstack-vps)
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
