@@ -48,7 +48,7 @@ jobs:
           # GitHub accepts either the App ID or the Client ID here.
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID || vars.RELEASE_BOT_APP_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         if: steps.bot.outputs.ready == 'true'
         with:
           token: ${{ steps.app.outputs.token }}
