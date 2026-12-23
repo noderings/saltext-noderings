@@ -1,3 +1,13 @@
+# The recipes use `source`, which /bin/sh does not have on Debian and Ubuntu.
+SHELL := bash
+
+# Pinned pre-commit: the dev venv first, then uvx. CI installs the same version.
+PRE_COMMIT_VERSION := 4.7.0
+PRE_COMMIT := $(if $(wildcard .venv/bin/pre-commit),.venv/bin/pre-commit,uvx pre-commit@$(PRE_COMMIT_VERSION))
+# Hooks that rewrite files; `make fmt` runs only these.
+FMT_HOOKS := trailing-whitespace mixed-line-ending end-of-file-fixer remove-import-headers \
+	rewrite-docstrings rewrite-tests pyupgrade isort black blacken-docs
+
 GREEN  := $(shell tput -Txterm setaf 2)
 YELLOW := $(shell tput -Txterm setaf 3)
 BOLD   := $(shell tput -Txterm bold)
@@ -55,4 +65,26 @@ docs-dev: dev ## Build docs, serve them and refresh on changes
 .PHONY: tests
 tests: dev ## Run tests
 	@source .venv/bin/activate; \
-	  nox -e tests-3.10
+	  nox -e tests-3.11
+
+.PHONY: unit
+unit: dev ## Run the unit tests only (no token, no network after the first run)
+	@source .venv/bin/activate; \
+	  nox -e tests-3.11 -- tests/unit
+
+## Checks
+
+.PHONY: check
+check: lint unit ## Everything CI gates on locally: all pre-commit hooks, then the unit tests
+
+.PHONY: lint
+lint: ## All pre-commit hooks: format checks, bandit, pylint, actionlint (same command as CI)
+	$(PRE_COMMIT) run --all-files --show-diff-on-failure
+
+.PHONY: fmt
+fmt: ## Apply the formatting hooks (isort, black, pyupgrade, whitespace)
+	@for hook in $(FMT_HOOKS); do $(PRE_COMMIT) run --all-files $$hook || true; done
+
+.PHONY: hooks
+hooks: ## Run the lint before every git push
+	git config core.hooksPath .githooks

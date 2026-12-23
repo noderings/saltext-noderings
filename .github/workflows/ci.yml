@@ -40,8 +40,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - run: python -m pip install pre-commit nox uv
-      - name: Run all hooks (format, docs stubs, bandit, pylint, actionlint)
+      # Versions match PRE_COMMIT_VERSION in the Makefile and the nox/uv pins in .pre-commit-config.yaml.
+      - run: python -m pip install pre-commit==4.7.0 nox==2026.4.10 uv==0.11.26
+      - name: Run all hooks (format, docs stubs, bandit, pylint, actionlint); same as `make lint`
         run: pre-commit run --all-files --show-diff-on-failure --color=always
 
   unit:
@@ -65,7 +66,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install nox uv
+      - run: python -m pip install nox==2026.4.10 uv==0.11.26
       - name: Unit tests (nox session from the copier template)
         env:
           SALT_REQUIREMENT: salt~=${{ matrix.salt }}.0
@@ -91,7 +92,7 @@ jobs:
           if [ "${#missing[@]}" -gt 0 ]; then
             sudo apt-get update -qq && sudo apt-get install -y -qq "${missing[@]}"
           fi
-      - run: python -m pip install nox uv
+      - run: python -m pip install nox==2026.4.10 uv==0.11.26
       - name: Build the docs (linkcheck, coverage, HTML; warnings fail)
         run: nox -e docs
 

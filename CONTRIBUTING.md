@@ -42,6 +42,9 @@ nox -e tests-3.12 lint docs
 pre-commit run --all-files
 ```
 
+`make check` runs the pre-commit hooks and the unit tests in one go, `make lint` only the hooks
+(the same command as CI) and `make fmt` applies the formatters.
+
 ## Commit messages
 
 Use [Conventional Commits](https://www.conventionalcommits.org/). release-please reads them to pick the next version and write `CHANGELOG.md`:
